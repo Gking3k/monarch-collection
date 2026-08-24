@@ -23,6 +23,14 @@ if (!process.env.PAYSTACK_SECRET_KEY) {
 }
 
 if (
+  !process.env.FRONTEND_URL
+) {
+  console.warn(
+    "FRONTEND_URL is not configured."
+  );
+}
+
+if (
   !process.env.SMTP_USER ||
   !process.env.SMTP_PASS
 ) {
@@ -114,8 +122,11 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Requests such as Postman or server-to-server
-      // requests may not contain an Origin header.
+      /*
+        Requests from Postman, Paystack,
+        server-to-server tools, etc. may
+        not contain an Origin header.
+      */
       if (!origin) {
         return callback(null, true);
       }
@@ -164,7 +175,11 @@ app.use(
 );
 
 // ----------------------------------------
-// Serve uploaded product images
+// Development/local uploaded images
+//
+// Keep this temporarily while existing
+// local images are being migrated to
+// Supabase Storage.
 // ----------------------------------------
 
 app.use(
@@ -181,9 +196,9 @@ app.use(
 // Paystack webhook
 //
 // IMPORTANT:
-// This must come BEFORE express.json()
-// because Paystack signature verification
-// needs the raw request body.
+// This MUST remain before express.json()
+// because webhook signature verification
+// requires the raw request body.
 // ----------------------------------------
 
 app.use(
@@ -306,6 +321,21 @@ app.get("/", (req, res) => {
 });
 
 // ----------------------------------------
+// Health check
+// ----------------------------------------
+
+app.get(
+  "/health",
+  (req, res) => {
+    res.json({
+      status: "ok",
+      service:
+        "The Monarch Collection API",
+    });
+  }
+);
+
+// ----------------------------------------
 // Database test
 // ----------------------------------------
 
@@ -321,7 +351,6 @@ app.get(
       res.json({
         message:
           "Database connected successfully",
-
         time:
           result.rows[0].now,
       });
@@ -354,6 +383,7 @@ app.use(errorHandler);
 
 app.listen(
   PORT,
+  "0.0.0.0",
   async () => {
     console.log(
       `Server running on port ${PORT}`
