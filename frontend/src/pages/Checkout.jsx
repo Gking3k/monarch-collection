@@ -502,7 +502,7 @@ function Checkout() {
             "pickup" && (
             <section className="checkout-section">
               <h2>
-                Pickup Information
+                Pickup Details
               </h2>
 
               <div className="pickup-details">

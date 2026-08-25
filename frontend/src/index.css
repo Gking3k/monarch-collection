@@ -616,7 +616,7 @@ button {
 }
 
 .thumbnail.active {
-  border-color: var(--dark);
+  border-color: var(--forest);
 }
 
 .thumbnail img {
@@ -684,8 +684,8 @@ button {
 }
 
 .variant-option.active {
-  border-color: var(--dark);
-  background: var(--dark);
+  border-color: var(--forest);
+  background: var(--forest);
   color: white;
 }
 
@@ -992,7 +992,7 @@ button {
 }
 
 .form-field input:focus {
-  border-color: var(--dark);
+  border-color: var(--forest);
 }
 
 .checkout-error {
@@ -1472,9 +1472,9 @@ button {
 }
 
 .admin-button.primary {
-  background: var(--dark);
+  background: var(--forest);
   color: white;
-  border-color: var(--dark);
+  border-color: var(--forest);
 }
 
 .admin-button.secondary:hover {
@@ -1893,7 +1893,7 @@ button {
 }
 
 .admin-product-image.primary {
-  border: 2px solid var(--dark);
+  border: 2px solid var(--forest);
 }
 
 .admin-product-image-preview {
@@ -1932,7 +1932,7 @@ button {
   min-height: 44px;
   padding: 11px;
 
-  background: var(--dark);
+  background: var(--forest);
   color: #ffffff;
 
   font-size: 10px;
@@ -1966,27 +1966,282 @@ button {
   }
 }
 
+/* =========================================
+   WHATSAPP BUTTON
+   ========================================= */
+
 .whatsapp-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
 
-  padding: 13px 20px;
+  padding: 14px 24px;
 
-  border: 1px solid var(--dark);
+  border: 1px solid var(--gold);
+  background: transparent;
 
-  color: var(--dark);
+  color: var(--gold);
 
   font-size: 11px;
+  font-weight: 500;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 
   transition:
-    background 0.2s ease,
-    color 0.2s ease;
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+
+  cursor: pointer;
 }
 
 .whatsapp-button:hover {
-  background: var(--dark);
-  color: white;
+  background: var(--gold);
+  color: var(--forest);
+
+  transform: translateY(-2px);
+}
+
+.whatsapp-button:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   LUXURY HEADER REFINEMENT
+   ========================================= */
+
+.site-header {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  max-width: 1500px;
+}
+
+.logo {
+  transition: opacity 0.25s ease;
+}
+
+.logo:hover {
+  opacity: 0.75;
+}
+
+.main-nav {
+  align-items: center;
+}
+
+.main-nav a {
+  position: relative;
+  padding: 8px 0;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--gold);
+
+  transition: width 0.25s ease;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+.header-actions {
+  align-items: center;
+}
+
+.header-icon {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+  background: transparent;
+
+  cursor: pointer;
+
+  font-size: 20px;
+
+  color: var(--charcoal);
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.header-icon:hover {
+  color: var(--gold-dark);
+  transform: translateY(-1px);
+}
+
+.bag-link {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  color: var(--forest);
+
+  transition: color 0.2s ease;
+}
+
+.bag-link:hover {
+  color: var(--gold-dark);
+}
+
+.bag-count {
+  color: var(--muted);
+}
+
+/* =========================================
+   FULFILLMENT OPTIONS
+   ========================================= */
+
+.fulfillment-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.fulfillment-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.fulfillment-option:hover {
+  border-color: var(--gold);
+}
+
+.fulfillment-option.active {
+  border-color: var(--forest);
+  background: var(--surface);
+}
+
+.fulfillment-option input[type="radio"] {
+  margin-top: 4px;
+
+  width: 15px;
+  height: 15px;
+
+  accent-color: var(--forest);
+
+  flex-shrink: 0;
+}
+
+.fulfillment-option > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fulfillment-option strong {
+  color: var(--forest);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.fulfillment-option span {
+  color: var(--charcoal);
+
+  font-size: 13px;
+}
+
+.fulfillment-option small {
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   PICKUP INFORMATION
+   ========================================= */
+
+.pickup-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.pickup-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 25px 20px;
+}
+
+.pickup-details > div:first-child {
+  border-right: 1px solid var(--border);
+}
+
+.pickup-details span {
+  color: var(--gold-dark);
+
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.pickup-details strong {
+  color: var(--forest);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+
+/* =========================================
+   MOBILE FULFILLMENT / PICKUP
+   ========================================= */
+
+@media (max-width: 650px) {
+  .fulfillment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .pickup-details {
+    grid-template-columns: 1fr;
+  }
+
+  .pickup-details > div:first-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
 }

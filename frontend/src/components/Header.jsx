@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-
 import { useCart } from "../context/CartContext";
 import storeConfig from "../config/storeConfig";
 
@@ -9,53 +8,61 @@ function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
+
+        {/* Brand logo */}
         <Link
           to="/"
           className="logo"
-          aria-label={
-            storeConfig.name
-          }
+          aria-label={storeConfig.name}
         >
           {storeConfig.logoText}
 
-          <span>
-            {storeConfig.logoSubtext}
-          </span>
+          <span>{storeConfig.logoSubtext}</span>
         </Link>
 
+        {/* Main navigation */}
         <nav className="main-nav">
-          <Link to="/">
-            Home
-          </Link>
+          <Link to="/">Home</Link>
 
-          <Link to="/shop">
-            Shop
-          </Link>
+          <Link to="/shop">Shop</Link>
 
-          <a href="/#about">
-            About
-          </a>
+          <a href="/#about">About</a>
 
-          <a href="/#contact">
-            Contact
-          </a>
+          <a href="/#contact">Contact</a>
         </nav>
 
+        {/* Header actions */}
         <div className="header-actions">
-          <button aria-label="Search">
+
+          {/* Search will be implemented later */}
+          <button
+            type="button"
+            aria-label="Search"
+            className="header-icon"
+          >
             ⌕
           </button>
 
-          <button aria-label="Account">
+          {/* Account functionality will be implemented later */}
+          <button
+            type="button"
+            aria-label="Account"
+            className="header-icon"
+          >
             ♙
           </button>
 
+          {/* Shopping bag */}
           <Link
             to="/cart"
             className="bag-link"
           >
-            Bag ({itemCount})
+            Bag
+            <span className="bag-count">
+              ({itemCount})
+            </span>
           </Link>
+
         </div>
       </div>
     </header>
