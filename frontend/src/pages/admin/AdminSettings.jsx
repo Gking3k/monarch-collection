@@ -2,9 +2,7 @@ import { useEffect, useState } from "react";
 
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import AdminHeader from "../../components/admin/AdminHeader";
-
-const API_URL =
-  "http://localhost:5000/api";
+import API_URL from "../../config/apiConfig";
 
 function AdminSettings() {
   const token =

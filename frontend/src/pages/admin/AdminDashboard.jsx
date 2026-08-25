@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import AdminHeader from "../../components/admin/AdminHeader";
 import StatCard from "../../components/admin/StatCard";
+import API_URL from "../../config/apiConfig";
 
 function AdminDashboard() {
   const [stats, setStats] =
@@ -18,7 +19,7 @@ function AdminDashboard() {
           localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/admin/stats",
+          `${API_URL}/admin/stats`,
           {
             headers: {
               Authorization:

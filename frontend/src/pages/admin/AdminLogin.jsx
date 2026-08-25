@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_URL from "../config/apiConfig";
 
 function AdminLogin() {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ function AdminLogin() {
 
       const response =
         await fetch(
-          "http://localhost:5000/api/auth/login",
+          `${API_URL}/admin/stats`,
           {
             method: "POST",
             headers: {
