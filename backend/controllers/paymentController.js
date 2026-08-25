@@ -114,18 +114,39 @@ async function verifyPayment(req, res) {
     }
 
     const payment =
-      await paymentModel.getPaymentByReference(
-        reference
-      );
+  await paymentModel.getPaymentByReference(
+    reference
+  );
 
-    if (!payment) {
-      return res.status(404).json({
-        message: "Payment record not found",
-      });
-    }
+if (!payment) {
+  return res.status(404).json({
+    message: "Payment record not found",
+  });
+}
 
-    const verification =
-      await verifyTransaction(reference);
+if (payment.status === "success") {
+  return res.json({
+    message: "Payment already confirmed",
+    orderId: payment.order_id,
+    status: "success",
+  });
+}
+
+const order =
+  await orderModel.getOrderById(
+    payment.order_id
+  );
+
+if (order?.payment_status === "paid") {
+  return res.json({
+    message: "Payment already confirmed",
+    orderId: payment.order_id,
+    status: "success",
+  });
+}
+
+const verification =
+  await verifyTransaction(reference);
 
     if (!verification.status) {
       return res.status(400).json({
@@ -141,7 +162,6 @@ async function verifyPayment(req, res) {
         Number(payment.amount) * 100
       );
 
-    // Never mark an order paid based on status alone.
     if (
       transaction.status !== "success" ||
       Number(transaction.amount) !==
@@ -230,7 +250,7 @@ async function markOrderAsPaid(orderId) {
     // Prevent duplicate inventory deductions.
     if (order.payment_status === "paid") {
       await client.query("COMMIT");
-      return;
+      return false;
     }
 
     const itemsResult = await client.query(
@@ -328,6 +348,7 @@ async function markOrderAsPaid(orderId) {
     );
 
     await client.query("COMMIT");
+    return true;
   } catch (error) {
     await client.query("ROLLBACK");
     throw error;

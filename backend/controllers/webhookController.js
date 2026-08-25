@@ -1,9 +1,6 @@
 const crypto = require("crypto");
 
 const paymentModel = require("../models/paymentModel");
-const {
-  verifyTransaction,
-} = require("../utils/paystack");
 
 const {
   markOrderAsPaid,
@@ -106,35 +103,18 @@ async function handlePaystackWebhook(req, res) {
       return res.sendStatus(200);
     }
 
-    // Verify independently with Paystack's API.
-    const verification =
-      await verifyTransaction(
-        transaction.reference
-      );
-
-    if (
-      !verification.status ||
-      verification.data.status !== "success" ||
-      Number(verification.data.amount) !==
-        expectedAmount
-    ) {
-      console.error(
-        "Webhook transaction verification failed:",
-        transaction.reference
-      );
-
-      return res.sendStatus(200);
-    }
-
     // markOrderAsPaid() is idempotent.
+   const orderWasMarkedAsPaid =
     await markOrderAsPaid(
       payment.order_id
     );
 
+    if (orderWasMarkedAsPaid) {
     await sendOrderConfirmationEmail(
       payment.order_id
     );
-
+  }
+  
     await paymentModel.updatePaymentStatus(
       transaction.reference,
       "success"
