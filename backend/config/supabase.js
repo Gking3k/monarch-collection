@@ -8,15 +8,17 @@ if (!process.env.SUPABASE_URL) {
   );
 }
 
-if (!process.env.SUPABASE_SECRET_KEY) {
+if (
+  !process.env.SUPABASE_SERVICE_ROLE_KEY
+) {
   throw new Error(
-    "SUPABASE_SECRET_KEY is not configured"
+    "SUPABASE_SERVICE_ROLE_KEY is not configured"
   );
 }
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
-  process.env.SUPABASE_SECRET_KEY,
+  process.env.SUPABASE_SERVICE_ROLE_KEY,
   {
     auth: {
       autoRefreshToken: false,
