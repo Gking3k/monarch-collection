@@ -26,7 +26,7 @@ function AdminLogin() {
 
       const response =
         await fetch(
-          `${API_URL}/admin/stats`,
+          `${API_URL}/auth/login`,
           {
             method: "POST",
             headers: {

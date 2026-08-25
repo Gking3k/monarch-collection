@@ -1,5 +1,6 @@
 const bcrypt = require("bcrypt");
 
+const pool = require("../config/db");
 const userModel = require("../models/userModel");
 const generateToken = require("../utils/generateToken");
 
@@ -120,7 +121,84 @@ async function login(req, res) {
   }
 }
 
+async function setupAdmin(req, res) {
+  try {
+    const name = req.body.name?.trim();
+    const email = req.body.email?.trim().toLowerCase();
+    const password = req.body.password;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "Name, email and password are required",
+      });
+    }
+
+    if (password.length < 8) {
+      return res.status(400).json({
+        message: "Password must be at least 8 characters",
+      });
+    }
+
+    // Check whether an administrator already exists.
+    const adminResult = await pool.query(
+      `
+        SELECT id
+        FROM users
+        WHERE role = 'admin'
+        LIMIT 1
+      `
+    );
+
+    if (adminResult.rows.length > 0) {
+      return res.status(403).json({
+        message:
+          "Administrator setup has already been completed.",
+      });
+    }
+
+    // Make sure this email isn't already being used.
+    const existingUser =
+      await userModel.findUserByEmail(email);
+
+    if (existingUser) {
+      return res.status(409).json({
+        message:
+          "An account with this email already exists.",
+      });
+    }
+
+    const hashedPassword =
+      await bcrypt.hash(password, 10);
+
+    // Explicitly create the first account as an administrator.
+    const user =
+      await userModel.createUser(
+        name,
+        email,
+        hashedPassword,
+        "admin"
+      );
+
+    const token = generateToken(user);
+
+    res.status(201).json({
+      message:
+        "Administrator account created successfully.",
+      user,
+      token,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message:
+        "Failed to create administrator account.",
+    });
+  }
+}
+
 module.exports = {
   register,
-  login
+  login,
+  setupAdmin,
 };

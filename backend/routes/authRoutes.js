@@ -3,6 +3,7 @@ const express = require("express");
 const {
   register,
   login,
+  setupAdmin,
 } = require("../controllers/authController");
 
 const {
@@ -20,6 +21,11 @@ router.post(
   "/login",
   loginLimiter,
   login
+);
+
+router.post(
+  "/setup-admin",
+  setupAdmin
 );
 
 module.exports = router;
