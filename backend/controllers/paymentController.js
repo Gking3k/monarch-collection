@@ -114,39 +114,41 @@ async function verifyPayment(req, res) {
     }
 
     const payment =
-  await paymentModel.getPaymentByReference(
-    reference
-  );
+      await paymentModel.getPaymentByReference(
+        reference
+      );
 
-if (!payment) {
-  return res.status(404).json({
-    message: "Payment record not found",
-  });
-}
+    if (!payment) {
+      return res.status(404).json({
+        message: "Payment record not found",
+      });
+    }
 
-if (payment.status === "success") {
-  return res.json({
-    message: "Payment already confirmed",
-    orderId: payment.order_id,
-    status: "success",
-  });
-}
+    // Get the order associated with this payment.
+    const order =
+      await orderModel.getOrderById(
+        payment.order_id
+      );
 
-const order =
-  await orderModel.getOrderById(
-    payment.order_id
-  );
+    if (!order) {
+      return res.status(404).json({
+        message: "Order not found",
+      });
+    }
 
-if (order?.payment_status === "paid") {
-  return res.json({
-    message: "Payment already confirmed",
-    orderId: payment.order_id,
-    status: "success",
-  });
-}
+    // If the webhook already confirmed the payment,
+    // don't make another request to Paystack.
+    if (order.payment_status === "paid") {
+      return res.json({
+        message: "Payment already confirmed",
+        orderId: payment.order_id,
+        status: "success",
+      });
+    }
 
-const verification =
-  await verifyTransaction(reference);
+    // Verify the transaction directly with Paystack.
+    const verification =
+      await verifyTransaction(reference);
 
     if (!verification.status) {
       return res.status(400).json({
@@ -162,6 +164,7 @@ const verification =
         Number(payment.amount) * 100
       );
 
+    // Verify both payment status and amount.
     if (
       transaction.status !== "success" ||
       Number(transaction.amount) !==
@@ -175,17 +178,6 @@ const verification =
       return res.status(400).json({
         message:
           "Payment verification failed",
-      });
-    }
-
-    const order =
-      await orderModel.getOrderById(
-        payment.order_id
-      );
-
-    if (!order) {
-      return res.status(404).json({
-        message: "Order not found",
       });
     }
 
