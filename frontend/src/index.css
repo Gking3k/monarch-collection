@@ -3,9 +3,7 @@
 :root {
   font-family: "Inter", sans-serif;
 
-  /* =========================================
-     IMPERIAL FOREST PALETTE
-     ========================================= */
+  /* IMPERIAL FOREST PALETTE */
 
   /* Alabaster Ivory - Main background */
   --background: #FDFBF7;
@@ -59,9 +57,7 @@ button {
   font: inherit;
 }
 
-/* =========================================
-   HEADER
-   ========================================= */
+/* HEADER */
 
 .site-header {
   border-bottom: 1px solid var(--border);
@@ -135,9 +131,7 @@ button {
   color: var(--gold);
 }
 
-/* =========================================
-   HERO
-   ========================================= */
+/* HERO */
 
 .hero {
   min-height: calc(100vh - 82px);
@@ -185,9 +179,7 @@ button {
   color: #E9E5DC;
 }
 
-/* =========================================
-   BUTTONS
-   ========================================= */
+/* BUTTONS */
 
 .btn {
   display: inline-block;
@@ -219,9 +211,7 @@ button {
   color: var(--gold);
 }
 
-/* =========================================
-   GENERAL SECTIONS
-   ========================================= */
+/* GENERAL SECTIONS */
 
 .featured-section,
 .categories-section,
@@ -262,9 +252,7 @@ button {
   font-size: 14px;
 }
 
-/* =========================================
-   PRODUCTS
-   ========================================= */
+/* PRODUCTS */
 
 .product-grid {
   display: grid;
@@ -331,9 +319,7 @@ button {
   margin-top: 55px;
 }
 
-/* =========================================
-   CATEGORIES
-   ========================================= */
+/* CATEGORIES */
 
 .category-grid {
   display: grid;
@@ -373,9 +359,7 @@ button {
   color: var(--forest);
 }
 
-/* =========================================
-   ABOUT
-   ========================================= */
+/* ABOUT */
 
 .about-section {
   max-width: none;
@@ -403,9 +387,7 @@ button {
   color: #D9D6CC;
 }
 
-/* =========================================
-   FOOTER
-   ========================================= */
+/* FOOTER */
 
 .site-footer {
   background: var(--forest);
@@ -461,9 +443,7 @@ button {
   font-size: 11px;
 }
 
-/* =========================================
-   SHOP
-   ========================================= */
+/* SHOP */ 
 
 .shop-page {
   padding: 100px 0 130px;
@@ -496,9 +476,7 @@ button {
   border-color: var(--forest);
 }
 
-/* =========================================
-   STATES
-   ========================================= */
+/* STATES */
 
 .loading,
 .empty-state {
@@ -507,9 +485,7 @@ button {
   padding: 80px 0;
 }
 
-/* =========================================
-   RESPONSIVE
-   ========================================= */
+/* RESPONSIVE */
 
 @media (max-width: 1000px) {
   .main-nav {
@@ -1580,9 +1556,7 @@ button {
   }
 }
 
-/* =========================================
-   ADMIN BUTTON FIXES
-========================================= */
+/* ADMIN BUTTON FIXES */
 
 .admin-button {
   display: inline-flex;
@@ -1656,9 +1630,7 @@ button {
 }
 
 
-/* =========================================
-   ADMIN SECTION HEADING
-========================================= */
+/* ADMIN SECTION HEADING */
 
 .admin-section-heading {
   display: flex;
@@ -1674,9 +1646,7 @@ button {
 }
 
 
-/* =========================================
-   FILE UPLOAD
-========================================= */
+/* FILE UPLOAD */
 
 .admin-form-subsection input[type="file"] {
   display: block;
@@ -1721,9 +1691,7 @@ button {
 }
 
 
-/* =========================================
-   SELECTED IMAGE PREVIEW
-========================================= */
+/* SELECTED IMAGE PREVIEW */
 
 .selected-images {
   display: grid;
@@ -1770,9 +1738,7 @@ button {
 }
 
 
-/* =========================================
-   FORM BUTTON AREA
-========================================= */
+/* FORM BUTTON AREA */
 
 .table-actions {
   display: flex;
@@ -1788,9 +1754,7 @@ button {
 }
 
 
-/* =========================================
-   INVENTORY INPUT
-========================================= */
+/* INVENTORY INPUT */
 
 .inventory-row input {
   display: block;
@@ -1813,9 +1777,7 @@ button {
 }
 
 
-/* =========================================
-   ADMIN FORM INPUTS
-========================================= */
+/* ADMIN FORM INPUTS */
 
 .admin-product-form input:not([type="checkbox"]):not([type="file"]),
 .admin-product-form textarea,
@@ -1849,9 +1811,7 @@ button {
 }
 
 
-/* =========================================
-   MOBILE
-========================================= */
+/* MOBILE */
 
 @media (max-width: 700px) {
   .admin-section-heading {
@@ -1872,9 +1832,7 @@ button {
   }
 }
 
-/* =========================================
-   EXISTING PRODUCT IMAGE MANAGEMENT
-========================================= */
+/* EXISTING PRODUCT IMAGE MANAGEMENT */
 
 .admin-product-images {
   display: grid;
@@ -1966,9 +1924,7 @@ button {
   }
 }
 
-/* =========================================
-   WHATSAPP BUTTON
-   ========================================= */
+/* WHATSAPP BUTTON */
 
 .whatsapp-button {
   display: inline-flex;
@@ -2008,109 +1964,8 @@ button {
   transform: translateY(0);
 }
 
-/* =========================================
-   LUXURY HEADER REFINEMENT
-   ========================================= */
 
-.site-header {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.header-inner {
-  max-width: 1500px;
-}
-
-.logo {
-  transition: opacity 0.25s ease;
-}
-
-.logo:hover {
-  opacity: 0.75;
-}
-
-.main-nav {
-  align-items: center;
-}
-
-.main-nav a {
-  position: relative;
-  padding: 8px 0;
-}
-
-.main-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-
-  width: 0;
-  height: 1px;
-
-  background: var(--gold);
-
-  transition: width 0.25s ease;
-}
-
-.main-nav a:hover::after {
-  width: 100%;
-}
-
-.header-actions {
-  align-items: center;
-}
-
-.header-icon {
-  width: 34px;
-  height: 34px;
-
-  display: grid;
-  place-items: center;
-
-  border: 0;
-  background: transparent;
-
-  cursor: pointer;
-
-  font-size: 20px;
-
-  color: var(--charcoal);
-
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.header-icon:hover {
-  color: var(--gold-dark);
-  transform: translateY(-1px);
-}
-
-.bag-link {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-
-  color: var(--forest);
-
-  transition: color 0.2s ease;
-}
-
-.bag-link:hover {
-  color: var(--gold-dark);
-}
-
-.bag-count {
-  color: var(--muted);
-}
-
-/* =========================================
-   FULFILLMENT OPTIONS
-   ========================================= */
+/* FULFILLMENT OPTIONS */
 
 .fulfillment-options {
   display: grid;
@@ -2185,9 +2040,7 @@ button {
 }
 
 
-/* =========================================
-   PICKUP INFORMATION
-   ========================================= */
+/* PICKUP INFORMATION */
 
 .pickup-details {
   display: grid;
@@ -2228,9 +2081,7 @@ button {
 }
 
 
-/* =========================================
-   MOBILE FULFILLMENT / PICKUP
-   ========================================= */
+/* MOBILE FULFILLMENT / PICKUP */
 
 @media (max-width: 650px) {
   .fulfillment-options {
