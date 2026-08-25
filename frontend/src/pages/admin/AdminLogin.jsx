@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import API_URL from "../config/apiConfig";
+import API_URL from "../../config/apiConfig";
 
 function AdminLogin() {
   const navigate = useNavigate();
